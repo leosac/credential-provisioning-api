@@ -8,6 +8,15 @@ namespace Leosac.CredentialProvisioning.API
         [Post("/User/Authenticate")]
         Task<AuthenticationToken> Authenticate(AuthenticateWithUserPwdRequest request);
 
+        [Post("/User/BeginAuthentication")]
+        Task<BeginAuthenticationResponse> BeginAuthentication(AuthenticateWithUserPwdRequest request);
+
+        [Post("/User/CompleteAuthentication")]
+        Task<AuthenticationToken> CompleteAuthentication(CompleteAuthenticationRequest request);
+
+        [Post("/User/SendEmailOtpChallenge")]
+        Task SendEmailOtpChallenge(AuthenticationChallengeRequest request);
+
         [Headers("Authorization: Bearer")]
         [Post("/User/ChangePassword")]
         Task ChangePassword(string oldPassword, string newPassword);
