@@ -14,6 +14,10 @@ on:
         description: Existing tag to promote
         required: true
         type: string
+      prerelease:
+        description: Mark the GitHub Release as a prerelease.
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -59,4 +63,4 @@ jobs:
           tag: ${{ needs.promote.outputs.tag }}
           dotnet-version: '10.0.x'
           nuget-user: ${{ vars.NUGET_USER }}
-          prerelease: 'false'
+          prerelease: ${{ inputs.prerelease || false }}
