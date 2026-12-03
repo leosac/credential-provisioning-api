@@ -65,6 +65,12 @@ The server supports the client credentials flow for machine-to-machine access an
 
 The interfaces for protected endpoints declare a bearer authorization header. Supply the returned `token.TokenValue`, or an OAuth2 access token, using Refit's authorization support or `JWTAuthHeaderHandler` with an implementation of `IAuthTokenStore`. Configure each client with the appropriate controller URL, for example `https://example.com/api/ProductionSet` for `IProductionSetAPI`. The handler adds the stored token to requests; it does not refresh tokens automatically.
 
+## Releases
+
+The shared build workflow tests the solution and archives the NuGet package. Tag pushes also publish it to GitHub Packages. Package versions come from the project file, so update the version before creating a release tag.
+
+The release promotion workflow verifies a successful tag build, checks its original package, and publishes it to nuget.org and a GitHub Release after approval. Before using it, configure the `publish` environment with required reviewers, set the repository or organization Actions variable `NUGET_USER` to the NuGet trusted publishing policy creator's username, and configure a nuget.org trusted publishing policy for this repository, workflow `promote-release.yml`, and environment `publish`. The promotion workflow must be present on the default branch. For manual fallback, run it from the default branch with the successful tag build's run ID and tag. Signing and FTP upload are not configured.
+
 ## License
 
 This library is licensed under the [GNU Affero General Public License v3.0 only](LICENSE).
