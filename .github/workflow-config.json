@@ -1,0 +1,5 @@
+{
+  "solution": "CredentialProvisioning.API.sln",
+  "dotnetVersion": "10.0.x",
+  "packagePath": "CredentialProvisioning.API/bin/Release/*.nupkg"
+}

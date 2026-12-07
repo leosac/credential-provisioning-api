@@ -67,7 +67,7 @@ The interfaces for protected endpoints declare a bearer authorization header. Su
 
 ## Releases
 
-The shared build workflow tests the solution and archives the NuGet package. Tag pushes also publish it to GitHub Packages. Package versions come from the project file, so update the version before creating a release tag.
+The `.github/workflow-config.json` file supplies the solution, .NET SDK version, and package artifact path used by the shared build and release workflows. The shared build workflow tests the solution and archives the NuGet package. Tag pushes also publish it to GitHub Packages. Package versions come from the project file, so update the version before creating a release tag.
 
 The release promotion workflow verifies a successful tag build, checks its original package, and publishes it to nuget.org and a GitHub Release after approval. Before using it, configure the `publish` environment with required reviewers, set the repository or organization Actions variable `NUGET_USER` to the NuGet trusted publishing policy creator's username, and configure a nuget.org trusted publishing policy for this repository, workflow `promote-release.yml`, and environment `publish`. The promotion workflow must be present on the default branch. For manual fallback, run it from the default branch with the successful tag build's run ID and tag. Signing and FTP upload are not configured.
 
